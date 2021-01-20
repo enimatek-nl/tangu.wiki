@@ -54,7 +54,7 @@ The part before the `in` will be the name in the scope of the object-data after 
 <button tng-click="foo_button">click me</button>
 ```
 ```nim
-scope.methods.add (n: "foo_button", f: proc (scope: Tscope) = echo "clicked me!")
+scope.methods.add newMethod("foo_button", proc (scope: Tscope) = echo "clicked me!")
 ```
 ####
 This will bind a `proc` in `scope.methods` to the `onclick` event of a button or other element that supports this.
