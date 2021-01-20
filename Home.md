@@ -13,13 +13,13 @@ import tengu, json
 
 let tng = newTangu(
   @[tngRouter(), tngBind()],
-  @[Tcontroller(
-    name: "hello",
-    view: """<h1 tng-bind="hello"></h1>""",
-    work: proc(scope: Tscope, lifecycle: Tlifecycle) =
+  @[newController(
+    "hello",
+    """<h1 tng-bind="hello"></h1>""",
+    proc(scope: Tscope, lifecycle: Tlifecycle) =
       scope.model{"hello"} = %* "hi world!"
     )],
-  @[(path: "/", controller: "hello")]
+  @[newRoute("/", "hello")]
 )
 tng.bootstrap()
 ```
