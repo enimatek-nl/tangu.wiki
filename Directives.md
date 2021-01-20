@@ -4,7 +4,7 @@
 <div tng-router="/"></div>
 ```
 ```nim
-@[(p: "/", c: "foo")]
+@[newRoute("/", "foo")]
 ```
 ####
 This is the starting-point of your spa, it needs to be in the first page where you load the `.js` compiled with nim.
