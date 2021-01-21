@@ -59,7 +59,7 @@ scope.methods.add newMethod("foo_button", proc (scope: Tscope) = echo "clicked m
 ####
 This will bind a `proc` in `scope.methods` to the `onclick` event of a button or other element that supports this.
 
-### `tng-if`
+### `tng-if="<model>"`
 #### Example
 ```html
 <div tng-if="show"><h1>hidden text</h1></div>
