@@ -17,7 +17,7 @@ let tng = newTangu(
     "hello",
     """<h1 tng-bind="hello"></h1>""",
     proc(scope: Tscope, lifecycle: Tlifecycle) =
-      scope.model{"hello"} = %* "hi world!"
+      scope.model{"hello"} = %"hi world!"
     )],
   @[newRoute("/", "hello")]
 )
@@ -31,3 +31,5 @@ tng.bootstrap()
 <script type="text/javascript" src="hello.js"></script>
 </body></html>
 ```
+
+To try the example just run `nim js hello.nim` and open the `index.html` in your browser.
