@@ -17,7 +17,7 @@ let tng = newTangu(
     "hello",
     """<h1 tng-bind="hello"></h1>""",
     proc(scope: Tscope, lifecycle: Tlifecycle) =
-      scope.model["hello"] = toJs "hi world!"
+      scope.model["hello"] = "hi world!"
     )],
   @[newRoute("/", "hello")]
 )
