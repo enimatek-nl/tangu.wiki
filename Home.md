@@ -9,7 +9,7 @@ But it does scale very well when your app grows.
 
 `hello.nim`
 ```nim
-import tengu, json
+import tengu, jsffi
 
 let tng = newTangu(
   @[tngRouter(), tngBind()],
@@ -17,7 +17,7 @@ let tng = newTangu(
     "hello",
     """<h1 tng-bind="hello"></h1>""",
     proc(scope: Tscope, lifecycle: Tlifecycle) =
-      scope.model{"hello"} = %"hi world!"
+      scope.model["hello"] = toJs "hi world!"
     )],
   @[newRoute("/", "hello")]
 )
