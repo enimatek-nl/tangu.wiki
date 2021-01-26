@@ -24,7 +24,7 @@ to your `html` to quickly navigate to a different `Tcontroller`.
 Using the example above; within the `router` configuration you can also add a `Tguard` to the `newRoute()` `proc`. Here is basic example `Tguard`:
 ```nim
 let auth = newGuard(proc (self: Tguard, cname: string, scope: Tscope): bool =
-    if scope.isNil or scope.root().model["authenticated"].isNil or not scope.root().model["authenticated"].to(bool):
+    if scope.isNil or scope.root().model.authenticated.isNil or not scope.root().model.authenticated.to(bool):
         self.hash = "#!/login"
         return false
     else:
