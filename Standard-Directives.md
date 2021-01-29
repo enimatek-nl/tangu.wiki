@@ -69,7 +69,7 @@ scope.model.show = false
 ```
 This will remove the `node` from the dom when the `scope.model` value is `false` when made `true` it will be added again. 
 
-### `tng-change`
+### `tng-change="<model>"`
 #### Example
 ```html
 <input type="text" tng-change="change_detected">
@@ -79,3 +79,16 @@ scope.model.change_detected = bindMethod proc(that: JsObject, scope: Tscope, nod
     echo "detected a change: " & node.value
 ```
 This will execute the function in the model when `onchange` is triggered on the element.
+
+### `tng-attr="<attribute> is / where <model>"`
+#### Example
+```html
+<select tng-model="selected">
+    <option tng-repeat="o in options" tng-attr="selected when o.selected" tng-bind="o.text"></option>
+</select>
+```
+```nim
+scope.model.selected = ""
+scope.model.options = [JsObject{"text": "abc", "selected": true}]
+```
+This will add the `selected` option to the repeted item that has `true` with the `is` keyword you can set the actual value, with `where` it sets the value from the model in the attribute.
