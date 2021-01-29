@@ -53,11 +53,11 @@ The part before the `in` will be the name in the scope of the object-data after 
 <button tng-click="foo_button">click me</button>
 ```
 ```nim
-scope.model.foo_button = bindMethod proc(that: JsObject, scope: Tscope) =
+scope.model.foo_button = bindMethod proc(that: JsObject) =
     echo "clicked me!"
 ```
 ####
-This will bind a `proc` in `scope.methods` to the `onclick` event of a button or other element that supports this.
+This will bind a `proc` in `scope.methods` to the `onclick` event of a button or `onchange` other element that supports this like checkboxes.
 
 ### `tng-if="<model>"`
 #### Example
@@ -70,3 +70,12 @@ scope.model.show = false
 This will remove the `node` from the dom when the `scope.model` value is `false` when made `true` it will be added again. 
 
 ### `tng-change`
+#### Example
+```html
+<input type="text" tng-change="change_detected">
+```
+```nim
+scope.model.change_detected = bindMethod proc(that: JsObject, scope: Tscope, node: Node) =
+    echo "detected a change: " & node.value
+```
+This will execute the function in the model when `onchange` is triggered on the element.
