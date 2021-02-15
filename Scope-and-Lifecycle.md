@@ -8,6 +8,7 @@ It will give you access to the scoped values unique for the repeated block.
 
 # Lifecycle
 Each `Tcontroller` has a `Tlifecycle` `enum` in the `proc` call.
-The `Tlifecycle` can be `created` or `resumed` based if it is the first time the `Tcontroller` is being initialized and the `Tscope` is still empty.
-# ![lifecycle](https://user-images.githubusercontent.com/77200435/105827830-c054a900-5fc2-11eb-828b-b8322db6e2b2.png)
+The `Tlifecycle` can be `created`, `resumed` or `initialized` based if it is the first time the `Tcontroller` is being initialized and the `Tscope` is still empty.
+![image](https://user-images.githubusercontent.com/77200435/107922038-b8f44000-6f6f-11eb-8350-44620ef0e8e6.png)
 The scope of the `Tcontroller` is cached, so when navigated back to a previous controller the scope will still contain all the set values and methods.
+If you need to target Nodes in the dom you can use the `initialized` state.
