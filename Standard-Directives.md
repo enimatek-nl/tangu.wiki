@@ -80,7 +80,7 @@ scope.model.change_detected = bindMethod proc(that: JsObject, scope: Tscope, nod
 ```
 This will execute the function in the model when `onchange` is triggered on the element.
 
-### `tng-attr="<attribute> is / where <model>"`
+### `tng-attr="<attribute> is / when <model>"`
 #### Example
 ```html
 <select tng-model="selected">
@@ -91,4 +91,4 @@ This will execute the function in the model when `onchange` is triggered on the 
 scope.model.selected = ""
 scope.model.options = [JsObject{"text": "abc", "selected": true}]
 ```
-This will add the `selected` option to the repeted item that has `true` with the `is` keyword you can set the actual value, with `where` it sets the value from the model in the attribute.
+This will add the `selected` option to the repeted item that has `true` with the `is` keyword you can set the actual value, with `when` it sets the value from the model in the attribute.
